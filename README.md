@@ -15,11 +15,32 @@ This project came out of the work on indianopinion.org and is written from scrat
 
 ## Install
 
-With Composer:
+With Composer: the package is not on Packagist yet (the listing is pending), so tell Composer where it lives first, then require it:
 
 ```sh
+composer config repositories.gnews-unwrap '{"type": "vcs", "url": "https://github.com/IndianOpinion/gnews-unwrap", "no-api": true}'
 composer require indianopinion/gnews-unwrap
 ```
+
+That leaves this in your `composer.json`:
+
+```json
+{
+    "repositories": [
+        {
+            "name": "gnews-unwrap",
+            "type": "vcs",
+            "url": "https://github.com/IndianOpinion/gnews-unwrap",
+            "no-api": true
+        }
+    ],
+    "require": {
+        "indianopinion/gnews-unwrap": "^0.1.0"
+    }
+}
+```
+
+`"no-api": true` makes Composer read the repository with git instead of the GitHub API. Without it, an anonymous install fails once the API's limit of 60 requests an hour is used up, which happens quickly on shared machines and CI runners. With it, no GitHub token is needed. gnews-unwrap has no runtime Composer dependencies, so this is the only entry you need. When the Packagist listing is live, the plain `composer require indianopinion/gnews-unwrap` will work and the `repositories` entry can go.
 
 Without Composer, download a release, then:
 
