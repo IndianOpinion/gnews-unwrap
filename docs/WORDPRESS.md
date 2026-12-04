@@ -6,8 +6,10 @@ part of the package.
 
 ## Load it
 
-With Composer in your plugin: `composer require indianopinion/gnews-unwrap`
-and require your `vendor/autoload.php`. Without Composer, copy the package
+With Composer in your plugin: add the GitHub repository as a `vcs` source
+and `composer require indianopinion/gnews-unwrap` (the package is not on
+Packagist yet; see [Install](../README.md#install) for the exact commands),
+then require your `vendor/autoload.php`. Without Composer, copy the package
 into your plugin and:
 
 ```php
